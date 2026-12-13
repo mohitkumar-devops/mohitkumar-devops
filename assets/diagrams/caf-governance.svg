@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430" role="img" aria-label="Azure CAF Management Group and Governance Hierarchy">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="100%" stop-color="#0D1528"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7"/>
+    </marker>
+  </defs>
+
+  <style>
+    @keyframes flow { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+    .flow { stroke-dasharray: 6 4; animation: flow 1.8s linear infinite; }
+  </style>
+
+  <rect width="1100" height="430" rx="14" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" font-weight="700" fill="#22D3EE" letter-spacing="0.6">ENTERPRISE GOVERNANCE · CAF MANAGEMENT GROUP HIERARCHY</text>
+  <line x1="28" y1="48" x2="1072" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Level 1: Entra ID -->
+  <rect x="405" y="64" width="290" height="42" rx="8" fill="#0B2438" stroke="#22D3EE" stroke-width="1.5"/>
+  <text x="550" y="90" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="#ECFEFF">Microsoft Entra ID Tenant</text>
+
+  <!-- Connector 1->2 -->
+  <line class="flow" x1="550" y1="106" x2="550" y2="128" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Level 2: Tenant Root -->
+  <rect x="415" y="132" width="270" height="40" rx="8" fill="#172047" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="550" y="157" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#E0E7FF">Tenant Root Management Group</text>
+
+  <!-- Branch Lines 2->3 -->
+  <path class="flow" d="M 550 172 L 550 192 L 195 192 L 195 212" fill="none" stroke="#22D3EE" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+  <line class="flow" x1="550" y1="172" x2="550" y2="212" stroke="#818CF8" stroke-width="1.6" marker-end="url(#arrowIndigo)"/>
+  <path class="flow" d="M 550 172 L 550 192 L 905 192 L 905 212" fill="none" stroke="#A855F7" stroke-width="1.6" marker-end="url(#arrowPurple)"/>
+
+  <!-- Level 3: Three Management Groups -->
+  <!-- Platform MG -->
+  <rect x="40" y="216" width="310" height="42" rx="8" fill="#0B2438" stroke="#06B6D4" stroke-width="1.5"/>
+  <text x="195" y="242" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#67E8F9">Platform Management Group</text>
+
+  <!-- Landing Zones MG -->
+  <rect x="395" y="216" width="310" height="42" rx="8" fill="#172047" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="550" y="242" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#A5B4FC">Landing Zones (Workloads)</text>
+
+  <!-- Sandbox / Decom MG -->
+  <rect x="750" y="216" width="310" height="42" rx="8" fill="#231942" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="905" y="242" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#E9D5FF">Sandbox &amp; Decommissioned</text>
+
+  <!-- Level 4: Children under Platform -->
+  <line x1="195" y1="258" x2="195" y2="282" stroke="#06B6D4" stroke-width="1.3"/>
+  <rect x="48" y="282" width="294" height="36" rx="6" fill="#0F172A" stroke="#0891B2" stroke-width="1.1"/>
+  <text x="195" y="305" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#CFFAFE">Identity (Entra ID · AD · Private DNS)</text>
+
+  <rect x="48" y="326" width="294" height="36" rx="6" fill="#0F172A" stroke="#0891B2" stroke-width="1.1"/>
+  <text x="195" y="349" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#CFFAFE">Management (Log Analytics · Azure Monitor)</text>
+
+  <rect x="48" y="370" width="294" height="36" rx="6" fill="#0F172A" stroke="#0891B2" stroke-width="1.1"/>
+  <text x="195" y="393" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#CFFAFE">Connectivity (Hub VNet · Firewall · ER/VPN)</text>
+
+  <!-- Level 4: Children under Landing Zones -->
+  <path d="M 550 258 L 550 272 L 470 272 L 470 284" fill="none" stroke="#818CF8" stroke-width="1.3"/>
+  <path d="M 550 258 L 550 272 L 630 272 L 630 284" fill="none" stroke="#818CF8" stroke-width="1.3"/>
+
+  <rect x="392" y="284" width="152" height="38" rx="6" fill="#131B3A" stroke="#6366F1" stroke-width="1.2"/>
+  <text x="468" y="307" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#E0E7FF">Corp (Internal)</text>
+
+  <rect x="556" y="284" width="152" height="38" rx="6" fill="#131B3A" stroke="#6366F1" stroke-width="1.2"/>
+  <text x="632" y="307" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#E0E7FF">Online (DMZ)</text>
+
+  <!-- Env Subscriptions -->
+  <line x1="550" y1="322" x2="550" y2="344" stroke="#6366F1" stroke-width="1.2"/>
+  <rect x="392" y="344" width="98" height="44" rx="6" fill="#0F172A" stroke="#10B981" stroke-width="1.2"/>
+  <text x="441" y="370" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#6EE7B7">Dev Sub</text>
+
+  <rect x="501" y="344" width="98" height="44" rx="6" fill="#0F172A" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="550" y="370" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FDE68A">UAT Sub</text>
+
+  <rect x="610" y="344" width="98" height="44" rx="6" fill="#0F172A" stroke="#EC4899" stroke-width="1.2"/>
+  <text x="659" y="370" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FBCFE8">Prod Sub</text>
+
+  <!-- Level 4: Children under Sandbox -->
+  <line x1="905" y1="258" x2="905" y2="284" stroke="#A855F7" stroke-width="1.3"/>
+  <rect x="766" y="284" width="278" height="44" rx="6" fill="#1B1433" stroke="#9333EA" stroke-width="1.2"/>
+  <text x="905" y="311" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#F3E8FF">Sandbox MG (Isolated PoCs &amp; Labs)</text>
+
+  <rect x="766" y="340" width="278" height="44" rx="6" fill="#1B1433" stroke="#64748B" stroke-width="1.2"/>
+  <text x="905" y="367" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#CBD5E1">Decommissioned MG (Offboarding)</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 115" width="1200" height="115" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="52%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#050B18"/>
+    </linearGradient>
+  </defs>
+  <path d="M0,34 Q300,-6 620,38 T1200,22 L1200,115 L0,115 Z" fill="url(#footGrad)"/>
+  <path d="M0,42 Q320,4 640,46 T1200,32" fill="none" stroke="#67E8F9" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="600" y="84" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#E2E8F0" letter-spacing="0.4">
+    Build securely. Automate deliberately. Operate with evidence. · Mohit Kumar (@mohitkumar-devops)
+  </text>
+</svg>

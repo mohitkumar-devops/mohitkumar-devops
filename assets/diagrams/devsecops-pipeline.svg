@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="1100" height="280" role="img" aria-label="Shift-Left Terraform and DevSecOps CI/CD Pipeline">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="100%" stop-color="#0D1528"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <style>
+    @keyframes flow { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+    .flow { stroke-dasharray: 6 4; animation: flow 1.5s linear infinite; }
+  </style>
+
+  <rect width="1100" height="280" rx="14" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" font-weight="700" fill="#22D3EE" letter-spacing="0.6">SHIFT-LEFT TERRAFORM &amp; DEVSECOPS PIPELINE</text>
+  <line x1="28" y1="48" x2="1072" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Row 1: Stages 1 -> 4 -->
+  <!-- Stage 1 -->
+  <rect x="28" y="72" width="225" height="66" rx="8" fill="#0B2438" stroke="#22D3EE" stroke-width="1.4"/>
+  <text x="140" y="96" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#ECFEFF">1. Git PR + CODEOWNERS</text>
+  <text x="140" y="116" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#67E8F9">Trunk-Based · feature/*</text>
+
+  <line class="flow" x1="253" y1="105" x2="293" y2="105" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Stage 2 -->
+  <rect x="297" y="72" width="225" height="66" rx="8" fill="#0F2942" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="409" y="96" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#E0F2FE">2. Format &amp; Lint</text>
+  <text x="409" y="116" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#93C5FD">terraform fmt · tflint</text>
+
+  <line class="flow" x1="522" y1="105" x2="562" y2="105" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Stage 3 -->
+  <rect x="566" y="72" width="235" height="66" rx="8" fill="#172047" stroke="#6366F1" stroke-width="1.4"/>
+  <text x="683" y="96" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#E0E7FF">3. Security &amp; Secret Scan</text>
+  <text x="683" y="116" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#A5B4FC">GitLeaks · Checkov · Trivy</text>
+
+  <line class="flow" x1="801" y1="105" x2="841" y2="105" stroke="#818CF8" stroke-width="1.8" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Stage 4 -->
+  <rect x="845" y="72" width="227" height="66" rx="8" fill="#231942" stroke="#A855F7" stroke-width="1.4"/>
+  <text x="958" y="96" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F3E8FF">4. FinOps Cost Gate</text>
+  <text x="958" y="116" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#D8B4FE">Infracost PR Delta</text>
+
+  <!-- Connector Row 1 -> Row 2 -->
+  <path class="flow" d="M 958 138 L 958 162 L 140 162 L 140 182" fill="none" stroke="#818CF8" stroke-width="1.6" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Row 2: Stages 5 -> 8 -->
+  <!-- Stage 5 -->
+  <rect x="28" y="186" width="225" height="66" rx="8" fill="#172047" stroke="#818CF8" stroke-width="1.4"/>
+  <text x="140" y="210" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#E0E7FF">5. Plan &amp; Drift Check</text>
+  <text x="140" y="230" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#A5B4FC">Nightly -detailed-exitcode</text>
+
+  <line class="flow" x1="253" y1="219" x2="293" y2="219" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 6 -->
+  <rect x="297" y="186" width="225" height="66" rx="8" fill="#291E0B" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="409" y="210" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FEF3C7">6. Peer &amp; Prod Gate</text>
+  <text x="409" y="230" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#FDE68A">Min 2 Senior Reviewers</text>
+
+  <line class="flow" x1="522" y1="219" x2="562" y2="219" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Stage 7 -->
+  <rect x="566" y="186" width="235" height="66" rx="8" fill="#0B2E26" stroke="#10B981" stroke-width="1.4"/>
+  <text x="683" y="210" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#D1FAE5">7. Apply + State Lock</text>
+  <text x="683" y="230" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#6EE7B7">Azure Blob Lock · Managed ID</text>
+
+  <line class="flow" x1="801" y1="219" x2="841" y2="219" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 8 -->
+  <rect x="845" y="186" width="227" height="66" rx="8" fill="#2C121B" stroke="#EC4899" stroke-width="1.4"/>
+  <text x="958" y="210" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FCE7F3">8. Rollback &amp; Notify</text>
+  <text x="958" y="230" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#F9A8D4">Failure Recovery · Alerts</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" role="img" aria-label="Enterprise Hub-and-Spoke Networking Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="100%" stop-color="#0D1528"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7"/>
+    </marker>
+  </defs>
+
+  <style>
+    @keyframes flow { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+    .flow { stroke-dasharray: 6 4; animation: flow 1.7s linear infinite; }
+  </style>
+
+  <rect width="1100" height="440" rx="14" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" font-weight="700" fill="#22D3EE" letter-spacing="0.6">ZERO-TRUST HUB-AND-SPOKE NETWORK TOPOLOGY</text>
+  <line x1="28" y1="48" x2="1072" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- On-Premises Box -->
+  <rect x="370" y="64" width="360" height="46" rx="8" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+  <text x="550" y="86" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">On-Premises Datacenter</text>
+  <text x="550" y="102" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#94A3B8">Non-Overlapping IPAM / CIDR</text>
+
+  <!-- ExpressRoute / S2S VPN Link -->
+  <line class="flow" x1="550" y1="110" x2="550" y2="148" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <rect x="568" y="117" width="190" height="22" rx="4" fill="#0B2438" stroke="#0891B2" stroke-width="1"/>
+  <text x="663" y="132" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#67E8F9">ExpressRoute / S2S VPN</text>
+
+  <!-- HUB VNet Container -->
+  <rect x="105" y="152" width="890" height="104" rx="10" fill="#0B192E" stroke="#22D3EE" stroke-width="1.6"/>
+  <text x="128" y="175" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#22D3EE">HUB VNet — Central Connectivity &amp; Traffic Inspection</text>
+
+  <!-- Hub Components -->
+  <rect x="130" y="190" width="260" height="50" rx="7" fill="#0F2942" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="260" y="213" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#ECFEFF">Azure Firewall / NVA</text>
+  <text x="260" y="230" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#93C5FD">TLS Inspection &amp; Egress</text>
+
+  <rect x="420" y="190" width="260" height="50" rx="7" fill="#172047" stroke="#818CF8" stroke-width="1.2"/>
+  <text x="550" y="213" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#E0E7FF">GatewaySubnet</text>
+  <text x="550" y="230" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#A5B4FC">VPN / ExpressRoute GW</text>
+
+  <rect x="710" y="190" width="260" height="50" rx="7" fill="#231942" stroke="#A855F7" stroke-width="1.2"/>
+  <text x="840" y="213" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F3E8FF">Private DNS Zones</text>
+  <text x="840" y="230" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#D8B4FE">Centralized PaaS Resolution</text>
+
+  <!-- UDR / Peering Links to Spokes -->
+  <path class="flow" d="M 350 256 L 350 282 L 295 282 L 295 304" fill="none" stroke="#818CF8" stroke-width="1.8" marker-end="url(#arrowIndigo)"/>
+  <path class="flow" d="M 750 256 L 750 282 L 805 282 L 805 304" fill="none" stroke="#A855F7" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+
+  <rect x="372" y="269" width="356" height="22" rx="4" fill="#172047" stroke="#6366F1" stroke-width="1"/>
+  <text x="550" y="284" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#C7D2FE">VNet Peering + UDR (0.0.0.0/0 -&gt; Firewall IP)</text>
+
+  <!-- Spoke 1: App VNet -->
+  <rect x="105" y="308" width="405" height="108" rx="10" fill="#121A36" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="125" y="332" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#A5B4FC">Spoke 1: Application &amp; Data VNet</text>
+  <rect x="125" y="346" width="175" height="24" rx="5" fill="#0F172A" stroke="#4F46E5" stroke-width="1"/>
+  <text x="212" y="362" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#E0E7FF">App Tier + WAF Ingress</text>
+  <rect x="315" y="346" width="175" height="24" rx="5" fill="#0F172A" stroke="#4F46E5" stroke-width="1"/>
+  <text x="402" y="362" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#E0E7FF">DB Tier (NSG / ASG)</text>
+  <rect x="125" y="378" width="365" height="24" rx="5" fill="#0B2438" stroke="#0891B2" stroke-width="1"/>
+  <text x="307" y="394" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#67E8F9">Private Endpoints (Key Vault · Storage · SQL · AI)</text>
+
+  <!-- Spoke 2: Shared Services VNet -->
+  <rect x="590" y="308" width="405" height="108" rx="10" fill="#1A1333" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="610" y="332" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#D8B4FE">Spoke 2: Shared Services VNet</text>
+  <rect x="610" y="346" width="175" height="24" rx="5" fill="#0F172A" stroke="#7C3AED" stroke-width="1"/>
+  <text x="697" y="362" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#F3E8FF">Self-Hosted CI/CD Runners</text>
+  <rect x="800" y="346" width="175" height="24" rx="5" fill="#0F172A" stroke="#7C3AED" stroke-width="1"/>
+  <text x="887" y="362" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#F3E8FF">Azure Bastion Host</text>
+  <rect x="610" y="378" width="365" height="24" rx="5" fill="#0F172A" stroke="#7C3AED" stroke-width="1"/>
+  <text x="792" y="394" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#DDD6FE">Security Tooling · Jump Hosts · Log Collectors</text>
+</svg>

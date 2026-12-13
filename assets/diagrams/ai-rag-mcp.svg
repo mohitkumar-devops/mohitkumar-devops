@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="1100" height="320" role="img" aria-label="AI, RAG and MCP Guardrail Reference Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="100%" stop-color="#110E29"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <style>
+    @keyframes flow { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+    .flow { stroke-dasharray: 6 4; animation: flow 1.6s linear infinite; }
+  </style>
+
+  <rect width="1100" height="320" rx="14" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" font-weight="700" fill="#D8B4FE" letter-spacing="0.6">AI, RAG &amp; MCP GUARDRAIL REFERENCE ARCHITECTURE (PERSONAL R&amp;D)</text>
+  <line x1="28" y1="48" x2="1072" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Left: Engineer -->
+  <rect x="28" y="132" width="160" height="72" rx="8" fill="#0B2438" stroke="#22D3EE" stroke-width="1.4"/>
+  <text x="108" y="164" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#ECFEFF">DevOps Engineer</text>
+  <text x="108" y="184" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#67E8F9">Entra ID + RBAC</text>
+
+  <line class="flow" x1="188" y1="168" x2="226" y2="168" stroke="#22D3EE" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Gateway -->
+  <rect x="230" y="126" width="205" height="84" rx="8" fill="#172047" stroke="#6366F1" stroke-width="1.4"/>
+  <text x="332" y="156" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#E0E7FF">AI Gateway &amp; Guardrails</text>
+  <text x="332" y="176" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#A5B4FC">Rate Limits · PII Redact</text>
+  <text x="332" y="194" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#A5B4FC">Token FinOps · Audit Log</text>
+
+  <line class="flow" x1="435" y1="168" x2="473" y2="168" stroke="#A855F7" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+
+  <!-- Agent Orchestrator -->
+  <rect x="477" y="126" width="215" height="84" rx="8" fill="#231942" stroke="#A855F7" stroke-width="1.6"/>
+  <text x="584" y="156" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#F3E8FF">Agent / MCP Client</text>
+  <text x="584" y="176" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#D8B4FE">LLM Reasoning + Context</text>
+  <text x="584" y="194" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#C4B5FD">(Azure OpenAI / Ollama)</text>
+
+  <!-- Branches to Right Column -->
+  <path class="flow" d="M 692 146 L 732 146 L 732 98 L 764 98" fill="none" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrowEmerald)"/>
+  <line class="flow" x1="692" y1="168" x2="764" y2="168" stroke="#22D3EE" stroke-width="1.7" marker-end="url(#arrowCyan)"/>
+  <path class="flow" d="M 692 190 L 732 190 L 732 252 L 764 252" fill="none" stroke="#F59E0B" stroke-width="1.7" marker-end="url(#arrowAmber)"/>
+
+  <!-- Right Top: RAG -->
+  <rect x="768" y="66" width="304" height="64" rx="8" fill="#0B2E26" stroke="#10B981" stroke-width="1.4"/>
+  <text x="920" y="92" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#D1FAE5">RAG Vector Store (Private)</text>
+  <text x="920" y="112" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#6EE7B7">Runbooks · ADRs · Terraform Docs</text>
+
+  <!-- Right Middle: MCP Read-Only Tools -->
+  <rect x="768" y="140" width="304" height="64" rx="8" fill="#0B2438" stroke="#22D3EE" stroke-width="1.4"/>
+  <text x="920" y="166" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#ECFEFF">Scoped MCP Tool Servers</text>
+  <text x="920" y="186" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#67E8F9">Read-Only: Plan Diffs · Logs · K8s</text>
+
+  <!-- Right Bottom: Human Approval Gate -->
+  <rect x="768" y="218" width="304" height="68" rx="8" fill="#291E0B" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="920" y="246" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FEF3C7">Human-in-the-Loop Gate</text>
+  <text x="920" y="266" text-anchor="middle" font-family="'Consolas', monospace" font-size="10.5" fill="#FDE68A">Explicit Approval Before Any Change</text>
+</svg>

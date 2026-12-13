@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 230" width="1100" height="230" role="img" aria-label="Automated DevSecOps and AI Guardrail Pipeline Simulation">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="100%" stop-color="#0C1426"/>
+    </linearGradient>
+    <linearGradient id="termBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes step1 { 0%, 8% { opacity: 0.25; } 12%, 95% { opacity: 1; } 100% { opacity: 0.25; } }
+    @keyframes step2 { 0%, 24% { opacity: 0.25; } 28%, 95% { opacity: 1; } 100% { opacity: 0.25; } }
+    @keyframes step3 { 0%, 40% { opacity: 0.25; } 44%, 95% { opacity: 1; } 100% { opacity: 0.25; } }
+    @keyframes step4 { 0%, 56% { opacity: 0.25; } 60%, 95% { opacity: 1; } 100% { opacity: 0.25; } }
+    @keyframes step5 { 0%, 72% { opacity: 0.25; } 76%, 95% { opacity: 1; } 100% { opacity: 0.25; } }
+    @keyframes barGrow {
+      0% { width: 0px; }
+      78%, 95% { width: 1036px; }
+      100% { width: 0px; }
+    }
+    .cursor { animation: blink 1s step-end infinite; }
+    .s1 { animation: step1 8s ease-in-out infinite; }
+    .s2 { animation: step2 8s ease-in-out infinite; }
+    .s3 { animation: step3 8s ease-in-out infinite; }
+    .s4 { animation: step4 8s ease-in-out infinite; }
+    .s5 { animation: step5 8s ease-in-out infinite; }
+    .progress { animation: barGrow 8s ease-in-out infinite; }
+  </style>
+
+  <!-- Terminal Window -->
+  <rect width="1100" height="230" rx="12" fill="url(#termBg)" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- Top Bar -->
+  <rect x="0" y="0" width="1100" height="36" rx="12" fill="#0F172A"/>
+  <rect x="0" y="24" width="1100" height="12" fill="#0F172A"/>
+  <line x1="0" y1="36" x2="1100" y2="36" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="22" cy="18" r="5.5" fill="#EF4444" opacity="0.85"/>
+  <circle cx="42" cy="18" r="5.5" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="62" cy="18" r="5.5" fill="#10B981" opacity="0.85"/>
+  <text x="550" y="22" text-anchor="middle" font-family="'Consolas', 'Courier New', monospace" font-size="12" fill="#94A3B8">mohitkumar-devops@azure-landing-zone:~/devsecops-pipeline</text>
+
+  <!-- Progress Bar -->
+  <rect x="32" y="48" width="1036" height="3" rx="1.5" fill="#1E293B"/>
+  <rect class="progress" x="32" y="48" width="1036" height="3" rx="1.5" fill="url(#termBorder)"/>
+
+  <!-- Pipeline Lines -->
+  <g font-family="'Consolas', 'Courier New', monospace" font-size="13">
+    <g class="s1">
+      <text x="32" y="80" fill="#22D3EE">[STAGE 1/5]</text>
+      <text x="142" y="80" fill="#E2E8F0">terraform fmt -check &amp;&amp; tflint --recursive</text>
+      <text x="900" y="80" fill="#10B981" font-weight="700">[PASS · CLEAN]</text>
+    </g>
+
+    <g class="s2">
+      <text x="32" y="108" fill="#22D3EE">[STAGE 2/5]</text>
+      <text x="142" y="108" fill="#E2E8F0">gitleaks detect &amp;&amp; checkov -d . &amp;&amp; trivy config .</text>
+      <text x="900" y="108" fill="#10B981" font-weight="700">[0 SECRETS · 0 CRIT]</text>
+    </g>
+
+    <g class="s3">
+      <text x="32" y="136" fill="#818CF8">[STAGE 3/5]</text>
+      <text x="142" y="136" fill="#E2E8F0">infracost breakdown --path=. &amp;&amp; policy-compliance-check</text>
+      <text x="900" y="136" fill="#38BDF8" font-weight="700">[FINOPS VERIFIED]</text>
+    </g>
+
+    <g class="s4">
+      <text x="32" y="164" fill="#818CF8">[STAGE 4/5]</text>
+      <text x="142" y="164" fill="#E2E8F0">terraform plan -detailed-exitcode (hub-spoke · private-dns · rbac)</text>
+      <text x="900" y="164" fill="#A5B4FC" font-weight="700">[0 DRIFT DETECTED]</text>
+    </g>
+
+    <g class="s5">
+      <text x="32" y="192" fill="#A855F7">[R&amp;D LAB  ]</text>
+      <text x="142" y="192" fill="#E2E8F0">mcp-ops-guardrail --mode=read-only --rag-index=runbooks</text>
+      <text x="900" y="192" fill="#C084FC" font-weight="700">[RBAC GATED]</text>
+    </g>
+
+    <text x="32" y="216" fill="#94A3B8">$ awaiting 2-reviewer CODEOWNERS approval for production apply...</text>
+    <rect class="cursor" x="540" y="205" width="8" height="14" fill="#22D3EE"/>
+  </g>
+</svg>

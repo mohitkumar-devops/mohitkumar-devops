@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 18" width="1200" height="18" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="divBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.65"/>
+      <stop offset="75%" stop-color="#1E293B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pulseBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes glide {
+      0% { transform: translateX(-280px); }
+      100% { transform: translateX(1240px); }
+    }
+    .glide-beam {
+      animation: glide 4.5s ease-in-out infinite;
+    }
+  </style>
+  <rect x="0" y="8" width="1200" height="2" rx="1" fill="url(#divBase)"/>
+  <rect class="glide-beam" x="0" y="7" width="240" height="4" rx="2" fill="url(#pulseBeam)"/>
+</svg>
