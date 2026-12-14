@@ -218,49 +218,49 @@ Alongside Cloud and DevSecOps engineering, I am actively learning and prototypin
 
 ## Selected Engineering Work & Architecture Labs
 
-> *The project slots below represent my **architecture, automation, and personal R&D showcase repositories**. Each repository explicitly separates implemented code and CI validation from lab/reference designs. Replace the placeholder links as each repo is published.*
+> *Each repository below highlights my **architecture, automation, and personal R&D showcase work**, explicitly separating implemented code and static/CI validation from live cloud deployment.*
 
 ### 1. Azure Landing Zone & Hub-and-Spoke Foundation
-[**`azure-caf-landing-zone-terraform`**](https://github.com/mohitkumar-devops) *(Add Repo Link)*
+[**`azure-caf-landing-zone-terraform`**](https://github.com/mohitkumar-devops/azure-caf-landing-zone-terraform)
 
-Reusable Terraform foundation implementing CAF Management Group hierarchy, segmented Hub-and-Spoke VNets, UDR forced tunneling, Private DNS Zones, and Azure Policy guardrails with locked remote state.
+Modular Terraform foundation using `for_each`, `map(object(...))`, `flatten()`, and `dynamic` blocks across CAF Management Groups, Hub-and-Spoke VNets, NSGs, UDRs, Azure Firewall Policy, Key Vault, Private Endpoints, Private AKS, and FinOps-tuned AMA DCR observability. Validated locally with `terraform fmt` and `terraform validate`.
 
-**Stack:** `Terraform` · `Microsoft Azure` · `CAF` · `Hub-and-Spoke` · `Private Endpoints` · `Azure Policy`
+**Stack:** `Terraform` · `Microsoft Azure` · `CAF` · `Hub-and-Spoke` · `Private Endpoints` · `AKS` · `Azure Policy`
 
 ### 2. Shift-Left DevSecOps Pipeline Templates
-[**`devsecops-pipeline-templates`**](https://github.com/mohitkumar-devops) *(Add Repo Link)*
+[**`devsecops-pipeline-templates`**](https://github.com/mohitkumar-devops/devsecops-pipeline-templates)
 
-Production-style YAML pipeline templates for Azure Repos and GitHub Actions enforcing `terraform fmt`, `tflint`, `GitLeaks`, `Checkov`, `Trivy`, `Infracost` cost-delta reporting, nightly drift detection, and 2-reviewer `CODEOWNERS` approval gates.
+Reusable YAML pipeline templates for Azure Repos and GitHub Actions enforcing `terraform fmt`, `tflint`, `GitLeaks`, `Checkov`, `Trivy`, `tfplan` artifacts, and environment approval gates via OIDC, plus a `CODEOWNERS` template.
 
-**Stack:** `Azure Pipelines` · `GitHub Actions` · `Checkov` · `Trivy` · `GitLeaks` · `Infracost`
+**Stack:** `Azure Pipelines` · `GitHub Actions` · `Checkov` · `Trivy` · `GitLeaks` · `OIDC`
 
 ### 3. Azure AKS Zero-Trust & GitOps Lab
-[**`aks-zero-trust-gitops`**](https://github.com/mohitkumar-devops) *(Add Repo Link)*
+[**`aks-zero-trust-gitops`**](https://github.com/mohitkumar-devops/aks-zero-trust-gitops)
 
-Reference Kubernetes platform lab exploring private AKS networking, Managed Identity workload federation, container image scanning, and GitOps-driven deployments.
+Reference Kubernetes platform lab covering default-deny `NetworkPolicy` isolation, Kyverno Pod Security policies (`runAsNonRoot`, blocking `:latest` and privileged containers), and ArgoCD declarative sync.
 
-**Stack:** `Kubernetes` · `AKS` · `Terraform` · `Docker` · `Helm` · `Entra ID`
+**Stack:** `Kubernetes` · `AKS` · `Kyverno` · `NetworkPolicy` · `ArgoCD`
 
 ### 4. Cloud FinOps & Observability Toolkit
-[**`azure-finops-observability-kit`**](https://github.com/mohitkumar-devops) *(Add Repo Link)*
+[**`azure-finops-observability-kit`**](https://github.com/mohitkumar-devops/azure-finops-observability-kit)
 
-Automation scripts and Azure Monitor Agent (AMA) + Data Collection Rule (DCR) templates for identifying orphaned disks/IPs, non-prod VM scheduling, and filtering noisy diagnostic logs to control ingestion spend.
+PowerShell audit script (`Audit-AzureWaste.ps1`) and KQL queries for detecting unattached managed disks, unassociated public IPs, stale snapshots, noisy Syslog ingestion, and 30-day p95 VM rightsizing candidates.
 
-**Stack:** `Azure Monitor` · `AMA & DCR` · `Log Analytics` · `PowerShell` · `FinOps`
+**Stack:** `Azure Monitor` · `KQL` · `PowerShell` · `FinOps` · `AMA & DCR`
 
 ### 5. DevSecOps Runbook RAG Assistant *(Personal R&D)*
-[**`devsecops-runbook-rag`**](https://github.com/mohitkumar-devops) *(Add Repo Link)*
+[**`devsecops-runbook-rag`**](https://github.com/mohitkumar-devops/devsecops-runbook-rag)
 
-Personal learning prototype indexing Terraform standards, SOPs, and incident runbooks into a vector store for grounded Q&A with source citations—designed with private endpoint isolation patterns in mind.
+Lightweight Python prototype indexing Markdown architecture runbooks and Terraform SOPs into an in-memory TF-IDF retriever (`rag_engine.py`) for grounded Q&A with source file and section citations.
 
-**Stack:** `Python` · `RAG` · `Embeddings` · `Vector Search` · `LLMs`
+**Stack:** `Python` · `RAG` · `Embeddings-Ready` · `Runbooks`
 
 ### 6. Read-Only MCP Ops Guardrail Server *(Personal R&D)*
-[**`mcp-devops-readonly-server`**](https://github.com/mohitkumar-devops) *(Add Repo Link)*
+[**`mcp-devops-readonly-server`**](https://github.com/mohitkumar-devops/mcp-devops-readonly-server)
 
-Experimental Model Context Protocol (MCP) server built to study how AI agents can safely inspect Terraform plans, logs, and cluster health under strict read-only RBAC and human-in-the-loop approval gates.
+Model Context Protocol (MCP) JSON-RPC 2.0 stdio server exposing strictly read-only DevSecOps diagnostics (`list_terraform_files`, `inspect_tf_variables`, `scan_file_secrets`) with path-traversal sandboxing and structured JSON audit logging.
 
-**Stack:** `MCP` · `Python` · `AI Agents` · `RBAC Guardrails`
+**Stack:** `MCP` · `Python` · `JSON-RPC` · `RBAC Guardrails`
 
 <img src="./assets/divider.svg" width="100%" alt="" />
 
